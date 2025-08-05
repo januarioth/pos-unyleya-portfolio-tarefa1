@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thalita Brito - Desenvolvedora ABAP</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.min.js"></script>
+</head>
+<body>
+    <div id="app" :class="{ 'dark-theme': isDarkTheme }">
+        <!-- Elementos flutuantes de fundo -->
+        <div class="floating-elements">
+            <div 
+                v-for="(element, index) in floatingElements" 
+                :key="index"
+                class="floating-element"
+                :style="element.style"
+            ></div>
+        </div>
+
+        <!-- Botão de alternância de tema -->
+        <button class="theme-toggle" @click="toggleTheme">
+            {{ isDarkTheme ? '☀️' : '🌙' }}
+        </button>
+
+        <div class="container">
+            <!-- Cabeçalho -->
+            <header class="header">
+                <h1>{{ personalInfo.name }}</h1>
+                <p>{{ personalInfo.title }}</p>
+            </header>
+
+            <!-- Navegação por abas -->
+            <nav class="nav-tabs">
+                <button 
+                    v-for="tab in tabs"
+                    :key="tab.id"
+                    class="nav-tab"
+                    :class="{ active: activeTab === tab.id }"
+                    @click="activeTab = tab.id"
+                >
+                    {{ tab.name }}
+                </button>
+            </nav>
+
+            <!-- Seção Sobre -->
+            <transition name="fade" mode="out-in">
+                <div v-if="activeTab === 'sobre'" class="card-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">👤</div>
+                            <h2 class="card-title">Sobre Mim</h2>
+                        </div>
+                        <p>{{ personalInfo.about }}</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🎯</div>
+                            <h2 class="card-title">Objetivos</h2>
+                        </div>
+                        <p>{{ personalInfo.goals }}</p>
+                    </div>
+                </div>
+            </transition>
+
+            <!-- Seção Habilidades -->
+            <transition name="fade" mode="out-in">
+                <div v-if="activeTab === 'habilidades'" class="card-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">💻</div>
+                            <h2 class="card-title">Habilidades Técnicas</h2>
+                        </div>
+                        <div 
+                            v-for="skill in skills"
+                            :key="skill.name"
+                            class="skill-item"
+                        >
+                            <span>{{ skill.name }}</span>
+                            <div class="skill-bar">
+                                <div 
+                                    class="skill-progress"
+                                    :style="{ width: skill.level + '%' }"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🎨</div>
+                            <h2 class="card-title">Soft Skills</h2>
+                        </div>
+                        <div 
+                            v-for="softSkill in softSkills"
+                            :key="softSkill"
+                            class="skill-item"
+                        >
+                            <span>{{ softSkill }}</span>
+                            <span>⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </transition>
+
+            <!-- Seção Projetos -->
+            <transition name="fade" mode="out-in">
+                <div v-if="activeTab === 'projetos'" class="card-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🚀</div>
+                            <h2 class="card-title">Projetos em Destaque</h2>
+                        </div>
+                        <div 
+                            v-for="project in projects"
+                            :key="project.name"
+                            class="project-item"
+                        >
+                            <div class="project-title">{{ project.name }}</div>
+                            <p>{{ project.description }}</p>
+                            <div class="project-tech">
+                                <span 
+                                    v-for="tech in project.technologies"
+                                    :key="tech"
+                                    class="tech-tag"
+                                >
+                                    {{ tech }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </transition>
+
+            <!-- Seção Contato -->
+            <transition name="fade" mode="out-in">
+                <div v-if="activeTab === 'contato'" class="card-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">📞</div>
+                            <h2 class="card-title">Entre em Contato</h2>
+                        </div>
+                        <div 
+                            v-for="contact in contactInfo"
+                            :key="contact.type"
+                            class="contact-item"
+                        >
+                            <div class="contact-icon">{{ contact.icon }}</div>
+                            <div>
+                                <strong>{{ contact.type }}:</strong>
+                                <span>{{ contact.value }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon">🌐</div>
+                            <h2 class="card-title">Redes Sociais</h2>
+                        </div>
+                        <div 
+                            v-for="social in socialMedia"
+                            :key="social.platform"
+                            class="contact-item"
+                        >
+                            <div class="contact-icon">{{ social.icon }}</div>
+                            <div>
+                                <strong>{{ social.platform }}:</strong>
+                                <span>{{ social.handle }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </transition>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
